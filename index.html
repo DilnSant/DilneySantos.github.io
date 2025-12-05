@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dilney Santos • NoCode Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfólio de Dilney Santos, Desenvolvedor de Aplicativos e NoCode Developer em Florianópolis/SC."
+  />
+
+  <!-- Fonte Google (opcional, mas deixa mais bonito) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-main: #050816;
+      --bg-card: #0b1020;
+      --bg-card-soft: #0f1629;
+      --primary: #1f2937;
+      --accent: #facc6b;
+      --accent-soft: rgba(250, 204, 107, 0.12);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.3);
+      --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.75);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.2s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout base */
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-description {
+      color: var(--text-muted);
+      max-width: 560px;
+      font-size: 0.95rem;
+    }
+
+    /* Navbar */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.96));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 0, #facc6b, #f97316);
+      box-shadow: 0 0 20px rgba(250, 204, 107, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #020617;
+    }
+
+    .brand-text-main {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .brand-text-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      padding-bottom: 0.15rem;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #f97316, #facc6b);
+      border-radius: 999px;
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.45rem 1.1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(250, 204, 107, 0.55);
+      background: radial-gradient(circle at top left, rgba(250, 204, 107, 0.18), transparent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background var(--transition-fast), transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .nav-cta span {
+      font-size: 1rem;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.9);
+      background: radial-gradient(circle at top left, rgba(250, 204, 107, 0.3), transparent);
+    }
+
+    .menu-toggle {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9), 0 14px 35px rgba(15, 23, 42, 0.95);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-label-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .hero-label-strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 3vw + 1.2rem, 3.1rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      background: radial-gradient(circle at 10% 0, #facc6b, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      background: rgba(15, 23, 42, 0.82);
+      color: var(--text-muted);
+    }
+
+    .hero-pill strong {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: var(--radius-pill);
+      padding: 0.6rem 1.35rem;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top left, #f97316, #facc6b);
+      color: #111827;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.95);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) translateX(0);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.98);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+      background: rgba(15, 23, 42, 0.85);
+      transform: translateY(-1px);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-secondary {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-secondary span.badge {
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(250, 204, 107, 0.5);
+      background: rgba(23, 37, 84, 0.9);
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    /* Hero Card */
+
+    .hero-card {
+      border-radius: 26px;
+      padding: 1.4rem 1.4rem 1.1rem;
+      background: radial-gradient(circle at top, #020617, #020617 50%, #000 100%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(250, 204, 107, 0.18), transparent 55%),
+        radial-gradient(circle at 90% 0, rgba(59, 130, 246, 0.25), transparent 55%);
+      opacity: 0.9;
+      z-index: -1;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: conic-gradient(from 200deg, #facc6b, #f97316, #2563eb, #7c3aed, #facc6b);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 0, #111827, #020617 65%, #000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .hero-avatar-inner span {
+      background: radial-gradient(circle at 10% 0, #facc6b, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    .hero-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .hero-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 118, 110, 0.25);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      font-size: 0.7rem;
+      color: #a7f3d0;
+    }
+
+    .hero-card-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-card-tagline {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card-body {
+      border-radius: 18px;
+      padding: 0.9rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .hero-metric {
+      padding: 0.6rem 0.7rem;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .hero-metric-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .hero-metric-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .hero-metric-value span {
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card-chip {
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+    }
+
+    .hero-card-chip span {
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    /* Cards genéricos */
+
+    .cards-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      background: radial-gradient(circle at top, #020617, #020617 45%, #000 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(250, 204, 107, 0.07), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(59, 130, 246, 0.12), transparent 55%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      z-index: -1;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 1);
+      border-color: rgba(250, 204, 107, 0.65);
+      background: radial-gradient(circle at top, #020617, #020617 50%, #020617 100%);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-kicker {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+
+    .tag-accent {
+      border-color: rgba(250, 204, 107, 0.7);
+      color: var(--accent);
+      background: rgba(250, 204, 107, 0.08);
+    }
+
+    /* Portfólio */
+
+    .portfolio-grid {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .portfolio-item {
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #020617, #000);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 1);
+      border-color: rgba(250, 204, 107, 0.7);
+    }
+
+    .portfolio-thumb {
+      height: 140px;
+      background: linear-gradient(130deg, #0f172a, #1f2937, #020617);
+      position: relative;
+    }
+
+    .portfolio-thumb::before,
+    .portfolio-thumb::after {
+      content: "";
+      position: absolute;
+      filter: blur(22px);
+      opacity: 0.95;
+    }
+
+    .portfolio-thumb::before {
+      width: 110px;
+      height: 110px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #f97316, transparent 60%);
+      top: -20px;
+      left: -40px;
+    }
+
+    .portfolio-thumb::after {
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #7c3aed, transparent 60%);
+      bottom: -30px;
+      right: -40px;
+    }
+
+    .portfolio-body {
+      padding: 1rem 1rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .portfolio-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .portfolio-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .portfolio-footer {
+      padding: 0 1rem 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .portfolio-link {
+      font-size: 0.8rem;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .portfolio-chip {
+      font-size: 0.7rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      color: var(--text-muted);
+    }
+
+    /* Contato */
+
+    .contact-wrapper {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 2fr);
+      gap: 1.8rem;
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      background: radial-gradient(circle at top, #020617, #020617 45%, #000 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .contact-link {
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .contact-link span.icon {
+      font-size: 1rem;
+    }
+
+    .contact-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .social-pill {
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: border-color var(--transition-fast), background var(--transition-fast),
+        color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .social-pill:hover {
+      border-color: rgba(250, 204, 107, 0.8);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .contact-badge {
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(250, 204, 107, 0.7);
+      color: var(--accent);
+      background: rgba(250, 204, 107, 0.08);
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      width: fit-content;
+    }
+
+    .contact-form {
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      background: radial-gradient(circle at top, #020617, #020617 45%, #000 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.8rem;
+    }
+
+    label {
+      color: var(--text-muted);
+    }
+
+    input,
+    textarea {
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.95);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast), transform var(--transition-fast);
+      font-family: inherit;
+      resize: vertical;
+      min-height: 38px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(250, 204, 107, 0.9);
+      box-shadow: 0 0 0 1px rgba(250, 204, 107, 0.3), 0 16px 30px rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
+    }
+
+    .contact-form-footer {
+      margin-top: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .contact-form-footer strong {
+      color: var(--accent);
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 1.8rem 0 2rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsivo */
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cards-grid,
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .navbar-inner {
+        padding: 0.7rem 0;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: 56px 0 auto 0;
+        background: rgba(15, 23, 42, 0.97);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+        padding: 0.8rem 1.5rem 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.9rem;
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform var(--transition-fast), opacity var(--transition-fast);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-cta {
+        align-self: stretch;
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      section {
+        padding: 3.5rem 0;
+      }
+
+      .cards-grid,
+      .portfolio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-form-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand">
+        <div class="brand-logo">DS</div>
+        <div>
+          <div class="brand-text-main">Dilney Santos</div>
+          <div class="brand-text-sub">NoCode App Developer • Florianópolis/SC</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#sobre">Sobre mim</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#contato" class="nav-cta">
+          <span>✉</span> Falar com Dilney
+        </a>
+      </nav>
+
+      <div class="menu-toggle" id="menuToggle">☰</div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-label">
+          <div class="hero-label-dot"></div>
+          Disponível para <span class="hero-label-strong">novos projetos digitais</span>
+        </div>
+
+        <h1 class="hero-title">
+          Dilney Santos — <span>Desenvolvedor de Aplicativos</span> &amp; NoCode Developer
+        </h1>
+
+        <p class="hero-subtitle">
+          Eu ajudo empreendedores e empresas a tirarem ideias do papel, criando aplicativos completos,
+          integrações e automações sem fricção — combinando ferramentas no-code/low-code com boas práticas de backend.
+        </p>
+
+        <div class="hero-meta">
+          <div class="hero-pill">
+            🌍 <strong>Base:</strong> Florianópolis/SC, Brasil
+          </div>
+          <div class="hero-pill">
+            ⚙ <strong>Stack:</strong> FlutterFlow, Supabase, Firebase, automações
+          </div>
+          <div class="hero-pill">
+            🚀 <strong>Foco:</strong> MVPs rápidos e escaláveis
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToSection('projetos')">
+            Ver projetos em destaque ➜
+          </button>
+          <button class="btn-ghost" onclick="scrollToSection('contato')">
+            Agendar uma conversa
+          </button>
+        </div>
+
+        <div class="hero-secondary">
+          <span class="badge">+ Experiência prática com apps reais</span>
+          <span>Do conceito ao deploy com integrações prontas para produção.</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Destaque profissional de Dilney Santos">
+        <div class="hero-card-header">
+          <div class="hero-avatar">
+            <div class="hero-avatar-inner">
+              <span>DS</span>
+            </div>
+          </div>
+          <div class="hero-card-meta">
+            <div class="hero-card-title">Arquitetura de Apps & Integrações</div>
+            <div class="hero-card-tagline">
+              Apps conectados a bancos de dados, autenticação segura e automação de fluxo.
+            </div>
+          </div>
+          <div class="hero-card-badge">
+            <div class="hero-card-badge-dot"></div>
+            NoCode em produção
+          </div>
+        </div>
+
+        <div class="hero-card-body">
+          <div class="hero-metric">
+            <div class="hero-metric-label">Especialidade</div>
+            <div class="hero-metric-value">Apps com FlutterFlow<br /><span>+ backends prontos para escalar</span></div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-label">Integrações</div>
+            <div class="hero-metric-value">
+              Supabase · Firebase<br /><span>E-mail transacional & automações</span>
+            </div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-label">Entrega</div>
+            <div class="hero-metric-value">
+              MVP rápido<br /><span>sem abrir mão da base técnica</span>
+            </div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-label">Formato</div>
+            <div class="hero-metric-value">
+              Projeto completo<br /><span>ou consultoria pontual</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card-footer">
+          <div>
+            <div>Pronto para alinhar o próximo app do seu negócio.</div>
+          </div>
+          <div class="hero-card-chip">
+            <span>⚡</span> Apps, automações e integrações no mesmo fluxo
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SOBRE MIM -->
+  <section id="sobre">
+    <div class="container">
+      <div>
+        <div class="section-subtitle">Quem é o Dilney</div>
+        <h2 class="section-title">Sobre mim</h2>
+        <p class="section-description">
+          Sou <strong>Desenvolvedor de Aplicativos</strong e> <strong>NoCode Developer</strong>, apaixonado por
+          transformar processos confusos em experiências digitais simples e eficientes.
+          Trabalho especialmente com <strong>FlutterFlow</strong>, <strong>Supabase</strong>, <strong>Firebase</strong> e
+          automações, ajudando negócios a criar apps conectados a bancos de dados e fluxos inteligentes.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-kicker">Mentalidade</div>
+          <h3 class="card-title">Negócio primeiro, tecnologia logo atrás</h3>
+          <p class="card-text">
+            Antes de escrever uma linha de lógica ou montar uma tela, olho para o modelo de negócio.
+            Ajudo a definir o fluxo ideal do usuário, o mínimo produto viável e o que realmente precisa ser
+            desenvolvido para gerar resultado rápido sem travar o crescimento depois.
+          </p>
+          <div class="card-tags">
+            <span class="tag">UX de fluxo</span>
+            <span class="tag">MVP enxuto</span>
+            <span class="tag-accent">Decisões técnicas com contexto</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Ferramentas</div>
+          <h3 class="card-title">No-code com base de código forte</h3>
+          <p class="card-text">
+            Uso ferramentas no-code/low-code para acelerar o desenvolvimento, mas sempre
+            pensando em integrações sólidas: banco de dados bem estruturado, autenticação,
+            segurança e possibilidade de evoluir o projeto com código quando necessário.
+          </p>
+          <div class="card-tags">
+            <span class="tag">FlutterFlow</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">Firebase Auth</span>
+            <span class="tag-accent">APIs & integrações</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Parceria</div>
+          <h3 class="card-title">Do rascunho ao app rodando</h3>
+          <p class="card-text">
+            Gosto de atuar como parceiro técnico do projeto: organizando backlog, desenhando fluxo,
+            configurando backend, conectando autenticação e entregando telas prontas para o usuário final.
+            A ideia é sempre a mesma: menos atrito, mais entrega real.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Discovery</span>
+            <span class="tag">Arquitetura</span>
+            <span class="tag">Dev</span>
+            <span class="tag-accent">Suporte à operação</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="container">
+      <div>
+        <div class="section-subtitle">Projetos em que atuo</div>
+        <h2 class="section-title">Projetos</h2>
+        <p class="section-description">
+          Alguns exemplos de tipos de projetos em que atuo — desde apps para empresas de serviços até
+          aplicativos focados em nichos específicos, sempre conectando o app a um backend bem estruturado.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-kicker">PetTech</div>
+          <h3 class="card-title">App para tutores de pet</h3>
+          <p class="card-text">
+            Aplicativo focado em melhorar a rotina de tutores de pets, conectando agenda de cuidados, histórico,
+            lembretes e serviços. Construído com FlutterFlow, banco de dados organizado e autenticação integrada.
+          </p>
+          <div class="card-tags">
+            <span class="tag">FlutterFlow</span>
+            <span class="tag">Supabase</span>
+            <span class="tag-accent">Arquitetura de dados</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Serviços & Operações</div>
+          <h3 class="card-title">Gestão de limpezas e contratos</h3>
+          <p class="card-text">
+            Aplicativo interno para empresas de limpeza, com controle de escala, visitas, registros e indicadores.
+            Pensado para reduzir erros operacionais, centralizar equipes e dar mais visibilidade aos gestores.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Operação</span>
+            <span class="tag">Automação</span>
+            <span class="tag-accent">Dashboards e rotinas</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Comunicação & MKT</div>
+          <h3 class="card-title">Fluxos de e-mail e integrações</h3>
+          <p class="card-text">
+            Integração entre apps e ferramentas de e-mail para disparos segmentados,
+            recuperação de usuários, nutrição e acompanhamento de métricas. Tudo conectado
+            ao backend para manter os dados consistentes.
+          </p>
+          <div class="card-tags">
+            <span class="tag">E-mail transacional</span>
+            <span class="tag">APIs</span>
+            <span class="tag-accent">Jornadas automatizadas</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="container">
+      <div>
+        <div class="section-subtitle">Como posso ajudar</div>
+        <h2 class="section-title">Serviços</h2>
+        <p class="section-description">
+          Posso entrar no seu projeto desde o início — ajudando a desenhar o MVP — ou em uma fase
+          mais avançada, organizando o backend, ajustando fluxos quebrados ou conectando novas integrações.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-kicker">01</div>
+          <h3 class="card-title">Criação de apps no-code/low-code</h3>
+          <p class="card-text">
+            Desenvolvimento de aplicativos em <strong>FlutterFlow</strong>, com foco em experiência do usuário,
+            performance e capacidade de evolução. Ideal para MVPs, produtos internos e apps de nicho.
+          </p>
+          <div class="card-tags">
+            <span class="tag">FlutterFlow</span>
+            <span class="tag">UX de fluxo</span>
+            <span class="tag-accent">MVP completo</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">02</div>
+          <h3 class="card-title">Backend, banco de dados & autenticação</h3>
+          <p class="card-text">
+            Estruturação de <strong>Supabase</strong> e <strong>Firebase Auth</strong>, modelos de dados,
+            regras de acesso e integrações. Pensando na segurança, consistência dos dados e no dia a dia do time.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Supabase</span>
+            <span class="tag">Firebase Auth</span>
+            <span class="tag-accent">Arquitetura segura</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">03</div>
+          <h3 class="card-title">Consultoria técnica e revisão de projeto</h3>
+          <p class="card-text">
+            Análise de apps já em desenvolvimento, revisão de arquitetura, ajustes de fluxo,
+            melhoria na organização de dados e definição de passos práticos para destravar o projeto.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Code review</span>
+            <span class="tag">Estratégia</span>
+            <span class="tag-accent">Plano de ação claro</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="portfolio">
+    <div class="container">
+      <div>
+        <div class="section-subtitle">Trabalhos & experimentos</div>
+        <h2 class="section-title">Portfólio</h2>
+        <p class="section-description">
+          Alguns exemplos de tipos de soluções que posso entregar. Você pode adaptar os nomes, links
+          e descrições conforme for evoluindo seus próprios projetos e cases públicos.
+        </p>
+      </div>
+
+      <div class="portfolio-grid">
+        <article class="portfolio-item">
+          <div class="portfolio-thumb"></div>
+          <div class="portfolio-body">
+            <h3 class="portfolio-title">App para tutores de pets</h3>
+            <p class="portfolio-meta">
+              Aplicativo focado em rotina de cuidados, lembretes e serviços para pets, com
+              cadastro de animais, histórico e integrações futuras com parceiros.
+            </p>
+          </div>
+          <div class="portfolio-footer">
+            <span class="portfolio-chip">MVP em desenvolvimento</span>
+            <a class="portfolio-link" href="#contato">
+              Detalhar projeto ➜
+            </a>
+          </div>
+        </article>
+
+        <article class="portfolio-item">
+          <div class="portfolio-thumb"></div>
+          <div class="portfolio-body">
+            <h3 class="portfolio-title">Painel interno para empresas de serviços</h3>
+            <p class="portfolio-meta">
+              Painel para gestão de contratos, agenda de atendimentos, times e indicadores, com
+              fluxo pensado para operação e diretoria.
+            </p>
+          </div>
+          <div class="portfolio-footer">
+            <span class="portfolio-chip">NoCode + banco de dados</span>
+            <a class="portfolio-link" href="#contato">
+              Criar algo similar
+            </a>
+          </div>
+        </article>
+
+        <article class="portfolio-item">
+          <div class="portfolio-thumb"></div>
+          <div class="portfolio-body">
+            <h3 class="portfolio-title">Integrações & automações</h3>
+            <p class="portfolio-meta">
+              Conexões entre app, backend, e-mail e rotinas automáticas — de onboarding
+              até notificações inteligentes.
+            </p>
+          </div>
+          <div class="portfolio-footer">
+            <span class="portfolio-chip">APIs & webhooks</span>
+            <a class="portfolio-link" href="#contato">
+              Discutir possibilidades
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="container">
+      <div>
+        <div class="section-subtitle">Fale comigo</div>
+        <h2 class="section-title">Contato</h2>
+        <p class="section-description">
+          Se você quer tirar uma ideia de app do papel, revisar um projeto em andamento
+          ou estruturar melhor o backend e as integrações, me mande uma mensagem.
+        </p>
+      </div>
+
+      <div class="contact-wrapper">
+        <aside class="contact-card">
+          <div class="contact-row">
+            <div class="contact-label">E-mail</div>
+            <a href="mailto:dilneysantos.developer@gmail.com" class="contact-link">
+              <span class="icon">✉</span>
+              <span><strong>dilneysantos.developer@gmail.com</strong></span>
+            </a>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-label">Instagram</div>
+            <div class="contact-socials">
+              <a href="https://instagram.com/dilney.santos" target="_blank" rel="noopener noreferrer" class="social-pill">
+                <span>📸</span> @dilney.santos
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-label">Formato ideal</div>
+            <p>
+              Me envie um resumo do seu projeto, em que fase está (ideia, MVP, app já rodando)
+              e qual o principal objetivo nos próximos 30 a 90 dias.
+            </p>
+          </div>
+
+          <div class="contact-badge">
+            <span>⚡</span>
+            Quanto mais claro o contexto, mais objetiva será minha resposta.
+          </div>
+        </aside>
+
+        <form
+          class="contact-form"
+          onsubmit="openMail(event)"
+        >
+          <div class="contact-form-row">
+            <div class="form-group">
+              <label for="nome">Nome</label>
+              <input id="nome" type="text" name="nome" placeholder="Como devo te chamar?" />
+            </div>
+            <div class="form-group">
+              <label for="email">Seu e-mail</label>
+              <input id="email" type="email" name="email" placeholder="para eu conseguir responder" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0.9rem;">
+            <label for="assunto">Assunto</label>
+            <input id="assunto" type="text" name="assunto" placeholder="Ex: App para minha empresa de serviços" />
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem">Mensagem</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              rows="4"
+              placeholder="Me conte em poucas linhas sobre seu projeto, fase atual e o que espera resolver."
+            ></textarea>
+          </div>
+
+          <div class="contact-form-footer">
+            <button type="submit" class="btn-primary">
+              Enviar mensagem por e-mail
+            </button>
+            <p>
+              O formulário abre seu aplicativo de e-mail com a mensagem preenchida.<br />
+              <strong>Você revisa e envia</strong> quando estiver pronto.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> • Dilney Santos — Desenvolvedor de Aplicativos &amp; NoCode Developer</div>
+      <div class="footer-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Ano automático no rodapé
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    // Fechar menu ao clicar em um link (mobile)
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // Scroll suave
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // Envio por mailto usando o formulário
+    function openMail(e) {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const assunto = document.getElementById("assunto").value.trim() || "Novo projeto - contato pelo site";
+      const mensagem = document.getElementById("mensagem").value.trim();
+
+      let corpo = "";
+      if (nome) corpo += "Nome: " + nome + "%0D%0A";
+      if (email) corpo += "E-mail: " + email + "%0D%0A";
+      corpo += "%0D%0A";
+      if (mensagem) corpo += "Mensagem:%0D%0A" + mensagem + "%0D%0A";
+
+      const mailto =
+        "mailto:dilneysantos.developer@gmail.com" +
+        "?subject=" +
+        encodeURIComponent(assunto) +
+        "&body=" +
+        corpo;
+
+      window.location.href = mailto;
+    }
+  </script>
+</body>
+</html>
